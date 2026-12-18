@@ -5,7 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0051bc">
   <title>Patr1k — сайты для бизнеса</title>
-  <meta name="description" content="Создаю лендинги, корпоративные сайты и интернет-магазины под ключ. Посмотрите работы и расскажите о проекте.">
+  <meta name="description" content="Разрабатываю лендинги, корпоративные сайты и интернет-магазины. Посмотрите примеры работ и расскажите, какой сайт нужен вашему бизнесу.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Patr1k">
+  <meta property="og:title" content="Patr1k — сайты для бизнеса">
+  <meta property="og:description" content="Разрабатываю лендинги, корпоративные сайты и интернет-магазины. Посмотрите примеры работ и расскажите, какой сайт нужен вашему бизнесу.">
+  <meta property="og:url" content="https://patr1k66.github.io/patr1k-portfolio/">
+  <meta property="og:image" content="https://patr1k66.github.io/patr1k-portfolio/cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Patr1k — сайты для бизнеса. Розовая морская звезда за ноутбуком.">
+  <!-- При переезде обновите og:url, og:image и замените текущую иконку.
+  <link rel="canonical" href="https://example.com/">
+  <link rel="icon" href="https://example.com/favicon.svg" type="image/svg+xml">
+  -->
   <link rel="icon" href="/star.svg">
   <link rel="preload" href="/sea.webp" as="image">
   <link rel="stylesheet" href="/style.css">
@@ -17,90 +32,122 @@
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
   <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
 </svg>
+<a class="skip" href="#intro">Перейти к содержанию</a>
 <main>
 <section class="hero" id="home">
   <div class="water" aria-hidden="true"></div>
   <header class="wrap">
     <a class="brand" href="#home"><img src="/star.svg" alt="" width="50" height="50">Patr1k</a>
     <nav id="nav"><a href="#projects">Работы</a><a href="#services">Услуги</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
-    <a class="pill glass tg" href="https://t.me/patr1k_ceo" target="_blank" rel="noopener"><svg><use href="#telegram"/></svg>Telegram</a>
+    <a class="pill glass tg" href="https://t.me/patr1k_ceo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#telegram"/></svg>Telegram</a>
     <button class="menu glass" aria-label="Меню" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
   </header>
-  <div class="intro wrap">
+  <div class="intro wrap" id="intro" tabindex="-1">
     <div class="copy">
       <div class="available"><i></i>Открыт для проектов</div>
       <h1>Сайты для<br><span>бизнеса<svg viewBox="0 0 76 80" aria-hidden="true"><path d="M4 43Q12 -4 22 3Q30 6 4 43M20 52Q63 1 69 17Q75 27 20 52M29 65Q76 49 73 65Q70 73 29 65"/></svg></span></h1>
-      <p>Создаю лендинги, корпоративные сайты и интернет‑магазины под&nbsp;ключ.</p>
+      <p>Создаю лендинги, корпоративные сайты и интернет‑магазины от первого эскиза до запуска.</p>
       <div class="actions">
-        <a class="pill primary ts-button" href="#brief">Обсудить проект <svg class="up"><use href="#arrow"/></svg></a>
-        <a class="pill glass" href="#projects"><svg><use href="#grid"/></svg>Мои работы</a>
+        <a class="pill primary ts-button" href="#brief">Обсудить проект <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></a>
+        <a class="pill glass" href="#projects"><svg aria-hidden="true"><use href="#grid"/></svg>Мои работы</a>
       </div>
     </div>
     <button class="mascot" aria-label="Помахать морской звезде" title="Помаши мне!"><canvas></canvas></button>
   </div>
   <div class="dive wrap">
     <button id="sound" aria-pressed="false"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Звук выкл.</button>
-    <a href="#projects"><span></span>Листай вниз</a>
+    <button id="motion" aria-pressed="false">Пауза</button>
+    <a href="#projects"><span></span>К работам</a>
   </div>
 </section>
 <section class="wrap works block" id="projects">
-  <div class="row"><h2>Мои работы</h2>
-    <div class="controls"><button aria-label="Предыдущая работа" class="glass"><svg class="back"><use href="#arrow"/></svg></button><button aria-label="Следующая работа" class="glass"><svg><use href="#arrow"/></svg></button></div>
-  </div>
+  <h2>Мои работы</h2>
   <div class="gallery">
-    <button class="monitor" aria-label="Увеличить превью проекта"><img width="1440" height="900" loading="lazy" alt=""><span>Увеличить <svg class="up"><use href="#arrow"/></svg></span></button>
-    <div class="selection" aria-label="Выбор проекта"></div>
+    <article class="case">
+      <button class="monitor" aria-label="Увеличить скриншот KROM Detailing" aria-haspopup="dialog">
+        <img src="/krom.webp" width="1440" height="900" loading="lazy" alt="KROM Detailing. Чёрный Porsche и кнопка расчёта стоимости">
+        <span aria-hidden="true">Увеличить ⤢</span>
+      </button>
+      <div class="tags"><span>Лендинг</span>Демо-проект</div>
+      <h3>KROM Detailing</h3>
+      <p>Помочь владельцу авто выбрать уход и рассчитать стоимость работ.</p>
+      <a class="visit" href="https://patr1k66.github.io/krom-detailing/" target="_blank" rel="noopener" aria-label="Открыть сайт KROM Detailing в новой вкладке">Открыть сайт ↗</a>
+    </article>
+    <article class="case">
+      <button class="monitor" aria-label="Увеличить скриншот German ART" aria-haspopup="dialog">
+        <img src="/art.webp" width="1440" height="900" loading="lazy" alt="German ART. Аэрография с тигром на главной странице студии">
+        <span aria-hidden="true">Увеличить ⤢</span>
+      </button>
+      <div class="tags"><span>Корпоративный</span>Демо-проект</div>
+      <h3>German ART</h3>
+      <p>Показать роспись машин и интерьеров, чтобы клиент мог выбрать стиль.</p>
+      <a class="visit" href="https://patr1k66.github.io/german-art-studio3/" target="_blank" rel="noopener" aria-label="Открыть сайт German ART в новой вкладке">Открыть сайт ↗</a>
+    </article>
+    <article class="case">
+      <button class="monitor" aria-label="Увеличить скриншот APEX Detailing" aria-haspopup="dialog">
+        <img src="/apex.webp" width="1440" height="900" loading="lazy" alt="APEX Detailing. Красный спорткар и меню услуг детейлинг-центра">
+        <span aria-hidden="true">Увеличить ⤢</span>
+      </button>
+      <div class="tags"><span>Лендинг</span>Демо-проект</div>
+      <h3>APEX Detailing</h3>
+      <p>Собрать услуги студии на одной странице и упростить запись.</p>
+      <a class="visit" href="https://patr1k66.github.io/apex-detailing/" target="_blank" rel="noopener" aria-label="Открыть сайт APEX Detailing в новой вкладке">Открыть сайт ↗</a>
+    </article>
   </div>
-  <dialog><button aria-label="Закрыть" class="close">×</button><img alt=""></dialog>
+  <dialog aria-label="Скриншот проекта"><button aria-label="Закрыть" class="close">×</button><img width="1440" height="900" alt=""></dialog>
 </section>
 <section class="wrap block split" id="services">
   <h2>Услуги</h2>
   <div>
-    <article><h3>Лендинг</h3><p>Для запуска продукта или рекламы одной услуги. Покажу предложение, отвечу на вопросы и приведу посетителя к заявке.</p></article>
-    <article><h3>Корпоративный сайт</h3><p>Соберу услуги, кейсы и информацию о компании в понятное меню. Клиенту будет легко найти нужное направление и связаться с вами.</p></article>
-    <article><h3>Интернет-магазин</h3><p>Спроектирую каталог с фильтрами, карточки товаров и путь от выбора до оформления заказа.</p></article>
+    <article><h3>Лендинг</h3><p>Покажу, как работает ваша услуга, сколько шагов до заказа и где оставить заявку.</p><a class="pill glass service" href="#brief">Обсудить лендинг</a></article>
+    <article><h3>Корпоративный сайт</h3><p>Разделю услуги по направлениям. На каждой странице покажу подходящие примеры работ и способ связаться с командой.</p><a class="pill glass service" href="#brief">Обсудить сайт компании</a></article>
+    <article><h3>Интернет-магазин</h3><p>Помогу покупателю найти товар по фильтрам, сравнить варианты и оформить заказ.</p><a class="pill glass service" href="#brief">Обсудить магазин</a></article>
   </div>
 </section>
 <section id="about">
  <div class="wrap split block">
-  <div class="portrait"><img src="/mascot.webp" alt="Морская звезда за ноутбуком" loading="lazy"></div>
-  <div><h2>Я Patr1k</h2><p>Веду проект от первого эскиза до запуска. Ещё до разработки показываю прототип, чтобы вы могли оценить сайт и предложить изменения.</p><p>Начинаю с вашего бизнеса. Что выбирает клиент? Что ему важно увидеть перед заявкой? От ответов зависят структура сайта, тексты и дизайн.</p><a href="https://t.me/patr1k_ceo" class="link">@patr1k_ceo <svg class="up"><use href="#arrow"/></svg></a></div>
+  <div class="portrait"><img src="/mascot.webp" width="800" height="800" alt="Морская звезда за ноутбуком" loading="lazy"></div>
+  <div><h2>Я Patr1k</h2><p>Перед тем как рисовать сайт, я спрашиваю, о чём клиенты чаще всего пишут вам в чате. Обычно именно эти вопросы стоит разобрать на первых экранах.</p><p>Например, для студии аэрографии я вынес на главную крупный снимок работы. По нему сразу видно, в каком стиле рисует мастер.</p><a href="https://t.me/patr1k_ceo" class="link">@patr1k_ceo <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></a></div>
  </div>
 </section>
 <section class="wrap block split process">
   <h2>От идеи <br>до запуска</h2>
   <ol>
-    <li><h3>Обсуждаем задачу</h3><p>Вы рассказываете о проекте. Я уточняю детали, предлагаю формат, сроки и стоимость.</p></li>
-    <li><h3>Проверяем идею</h3><p>Показываю структуру и первый экран. Вместе выбираем, что изменить до разработки.</p></li>
-    <li><h3>Собираем и запускаем</h3><p>Верстаю страницы, подключаю формы, проверяю сайт на разных экранах и помогаю с публикацией.</p></li>
+    <li><h3>Обсуждаем задачу</h3><p>Вы рассказываете о проекте. Я уточняю детали и предлагаю формат сайта.</p></li>
+    <li><h3>Смотрим прототип</h3><p>Показываю структуру и первый экран. Вместе решаем, что изменить до разработки.</p></li>
+    <li><h3>Запускаем сайт</h3><p>Верстаю страницы, подключаю формы, проверяю сайт на разных экранах и помогаю с публикацией.</p></li>
   </ol>
 </section>
 <section class="wrap block split faq">
  <h2>Вопросы</h2>
  <div>
-  <details><summary>Сколько стоит сайт?</summary><p>Стоимость зависит от числа страниц, анимации и интеграций. Пришлите краткое описание задачи и пару примеров, чтобы я мог оценить объём работы.</p></details>
-  <details><summary>Что подготовить к старту?</summary><p>Для начала хватит рассказа о бизнесе и о том, что должен сделать посетитель. Если есть логотип, фотографии или готовые тексты, приложите их к сообщению в Telegram.</p></details>
+  <details><summary>Сколько стоит сайт?</summary><p>Цену и сроки рассчитываю для каждого проекта отдельно. Сначала обсудим страницы, функции и материалы, которые у вас уже есть.</p></details>
+  <details><summary>Что прислать для начала?</summary><p>Расскажите, чем вы занимаетесь и что клиент должен сделать на сайте. Если есть логотип, фотографии или готовые тексты, приложите их к сообщению в Telegram.</p></details>
   <details><summary>Можно обновить существующий сайт?</summary><p>Да. Пришлите ссылку и расскажите, что хотите улучшить. Посмотрю, какие части сайта можно сохранить.</p></details>
  </div>
 </section>
 <div class="bottom">
  <div class="wrap block split">
   <section id="contacts"><h2>Обсудим <br>проект?</h2><p>Напишите напрямую или оставьте заявку.</p>
-    <a class="link" href="https://t.me/patr1k_ceo"><svg><use href="#telegram"/></svg>@patr1k_ceo</a>
+    <div class="handle"><a class="link" href="https://t.me/patr1k_ceo"><svg aria-hidden="true"><use href="#telegram"/></svg>@patr1k_ceo</a>
+      <button id="copy" class="glass" aria-label="Скопировать ник Telegram"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4Q15 3 13 3H5Q3 3 3 5V13Q3 15 5 15"/></svg></button>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
     <a class="link" href="mailto:tim254202@gmail.com">tim254202@gmail.com</a>
   </section>
   <section id="brief">
-    <h3>Заявка на сайт</h3>
+    <h2>Заявка на сайт</h2>
     <form action="https://formsubmit.co/ajax/tim254202@gmail.com" method="post">
+      <label hidden id="kind">Формат сайта<input name="Формат" readonly disabled></label>
       <label>Ваше имя<input name="Имя" required autocomplete="name" maxlength="70" pattern=".*\S.*" placeholder="Александр"></label>
-      <label>Telegram или почта<input name="Контакт" required maxlength="150" pattern="(@[a-zA-Z0-9_]{4,32}|[^\s@]+@[^\s@]+\.[^\s@]+)" title="@username или name@example.com" placeholder="@username или name@example.com"></label>
+      <label>Telegram или почта<input name="Контакт" autocomplete="off" spellcheck="false" autocapitalize="none" required maxlength="150" pattern="(@[a-zA-Z0-9_]{4,32}|[^\s@]+@[^\s@]+\.[^\s@]+)" title="@username или name@example.com" placeholder="@username или name@example.com"></label>
       <label>О проекте<textarea name="Проект" required maxlength="3000" rows="3" placeholder="Чем вы занимаетесь и какой сайт вам нужен?"></textarea></label>
       <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
       <input type="hidden" name="_subject" value="Заявка на сайт с портфолио Patr1k">
       <input type="hidden" name="_template" value="table">
-      <button class="primary pill">Отправить заявку <svg class="up"><use href="#arrow"/></svg></button>
-      <small>Для ответа на заявку ваши данные будут отправлены мне на почту через FormSubmit.</small>
-      <div role="status"></div>
+      <button class="primary pill">Отправить заявку <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></button>
+      <small>FormSubmit передаст мне на почту ваше сообщение и контакты.</small>
+      <div id="result" role="status" aria-live="polite"></div>
     </form>
   </section>
  </div>

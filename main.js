@@ -39,51 +39,49 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&$('#nav').classList.contains('open')){toggle(false);menu.focus()}
 })
 
-// Add the public URLs here when the sites go live.
-const projects=[
-  {title:'KROM Detailing',type:'Лендинг детейлинг-центра',image:'krom',url:''},
-  {title:'German ART',type:'Сайт студии аэрографии',image:'art',url:''},
-  {title:'APEX Detailing',type:'Сайт автомобильной студии',image:'apex',url:''}
-]
-const monitor=$('.monitor'), dialog=$('dialog')
-let current=0
-const choices=projects.map(({title,type,url},i)=>{
-  const button=document.createElement('button')
-  const label=document.createElement('b')
-  label.textContent=title
-  button.append(label,type)
-  button.onclick=()=>select(i)
-  $('.selection').append(button)
-  if(url){
-    const link=document.createElement('a')
-    link.href=url
-    link.target='_blank'
-    link.rel='noopener'
-    link.className='visit'
-    link.textContent='Открыть сайт '+title+' ↗'
-    $('.selection').append(link)
+const dialog=$('dialog')
+for(const button of document.querySelectorAll('.monitor')){
+  button.onclick=()=>{
+    const source=button.querySelector('img')
+    const image=dialog.querySelector('img')
+    image.alt=source.alt
+    image.src=source.src
+    dialog.showModal()
   }
-  return button
-})
-function select(i){
-  current=(i+projects.length)%projects.length
-  const item=projects[current]
-  choices.forEach((b,j)=>b.setAttribute('aria-pressed',String(current===j)))
-  for(const img of document.querySelectorAll('.monitor img,dialog img')){
-    img.src=import.meta.env.BASE_URL+item.image+'.webp'
-    img.alt='Первый экран '+item.title
-  }
-  monitor.setAttribute('aria-label','Увеличить превью '+item.title)
-  if(!reduced.matches)monitor.animate([{transform:'scale(.98)'},{transform:'scale(1)'}],{duration:300})
 }
-select(0)
-$('.controls button').onclick=()=>select(current-1)
-$('.controls button:last-child').onclick=()=>select(current+1)
-monitor.onclick=()=>dialog.showModal()
 dialog.onclick=e=>{if(e.target.tagName!=='IMG')dialog.close()}
-$('#projects').onkeydown=e=>{
-  if(e.key==='ArrowLeft')select(current-1)
-  if(e.key==='ArrowRight')select(current+1)
+
+const motion=$('#motion')
+motion.hidden=reduced.matches
+motion.onclick=()=>{
+  const paused=document.body.classList.toggle('paused')
+  motion.textContent=paused?'Продолжить':'Пауза'
+  motion.setAttribute('aria-pressed',String(paused))
+}
+let timer
+$('#copy').onclick=async()=>{
+  const toast=$('#toast')
+  clearTimeout(timer)
+  try{
+    await navigator.clipboard.writeText($('.handle a').textContent.trim())
+    toast.textContent='Скопировано'
+  }catch{
+    const range=document.createRange()
+    range.selectNodeContents($('.handle a'))
+    const selection=getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    toast.textContent='Ник выделен. Скопируйте его вручную.'
+  }
+  timer=setTimeout(()=>toast.textContent='',2600)
+}
+const kind=$('#kind'),format=kind.querySelector('input')
+for(const link of document.querySelectorAll('a[href="#brief"]')){
+  link.onclick=()=>{
+    const service=link.closest('article')
+    kind.hidden=format.disabled=!service
+    format.value=service?.querySelector('h3').textContent||''
+  }
 }
 
 // Low-pass filtered surf with occasional bubbles. Audio starts only on request.
@@ -120,7 +118,7 @@ sound.onclick=async()=>{
   sound.setAttribute('aria-pressed',String(on))
   sound.lastChild.textContent=on?'Звук вкл.':'Звук выкл.'
 }
-const form=$('form'),status=$('[role=status]'),send=$('form button')
+const form=$('form'),status=$('#result'),send=$('form button')
 form.onsubmit=async e=>{
   e.preventDefault()
   if(send.disabled)return
@@ -131,6 +129,7 @@ form.onsubmit=async e=>{
     return
   }
   send.disabled=true
+  status.className='pending'
   status.textContent='Отправляю…'
   try{
     const response=await fetch(form.action,{
@@ -140,8 +139,11 @@ form.onsubmit=async e=>{
     const result=await response.json()
     if(!response.ok||String(result.success)!=='true'||/activat|confirm/i.test(result.message||''))throw Error()
     status.textContent='Заявка отправлена. Спасибо! Отвечу по указанному контакту.'
+    status.className='success'
     form.reset()
+    kind.hidden=format.disabled=true
   }catch{
+    status.className='failure'
     status.textContent='Не удалось подтвердить отправку. Попробуйте ещё раз или '
     const link=document.createElement('a')
     link.href='mailto:tim254202@gmail.com?subject='+encodeURIComponent(fields._subject)+'&body='+encodeURIComponent([fields['Имя'],fields['Контакт'],fields['Проект']].join('\n'))

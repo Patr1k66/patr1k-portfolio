@@ -191,7 +191,7 @@ export function mount(canvas,reduce){
   function render(time){
     requestAnimationFrame(render)
     const t=time/1000
-    if(!visible||t-last<.03||(reduce.matches&&last>=0&&t-waving>2.4))return
+    if(document.body.classList.contains('paused')||!visible||t-last<.03||(reduce.matches&&last>=0&&t-waving>2.4))return
     last=t
     if(t>=next&&!reduce.matches){waving=t;next=t+12+Math.random()*6}
     look+=(target-look)*.08
@@ -202,6 +202,7 @@ export function mount(canvas,reduce){
   }
   render(0)
 }
+
 
 
 
