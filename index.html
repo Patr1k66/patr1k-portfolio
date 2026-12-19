@@ -27,6 +27,7 @@
   <script type="module" src="/main.js"></script>
 </head>
 <body>
+<div class="reading-progress" aria-hidden="true"></div>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
   <symbol id="telegram" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M20.9 3.3 2.8 10.5q-2.8 1.1-.1 2l4.6 1.4q.9.3 1.8-.3l8.5-5.4q1-.5.4.3l-6.6 6.1q-1.2 1 0 1.9l6.2 4.1q1.8 1.1 2.2-1l2.8-15q.2-2-1.7-1.3Z"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
@@ -65,33 +66,33 @@
   <div class="gallery">
     <article class="case">
       <button class="monitor" aria-label="Увеличить скриншот KROM Detailing" aria-haspopup="dialog">
-        <img src="/krom.webp" width="1440" height="900" loading="lazy" alt="KROM Detailing. Чёрный Porsche и кнопка расчёта стоимости">
+        <picture><img src="/krom.webp" width="1440" height="900" loading="lazy" alt="KROM Detailing. Чёрный Porsche и кнопка расчёта стоимости"></picture>
         <span aria-hidden="true">Увеличить ⤢</span>
       </button>
       <div class="tags"><span>Лендинг</span>Демо-проект</div>
       <h3>KROM Detailing</h3>
       <p>Помочь владельцу авто выбрать уход и рассчитать стоимость работ.</p>
-      <a class="visit" href="https://patr1k66.github.io/krom-detailing/" target="_blank" rel="noopener" aria-label="Открыть сайт KROM Detailing в новой вкладке">Открыть сайт ↗</a>
+      <a class="visit" href="https://patr1k66.github.io/krom-detailing/" target="_blank" rel="noopener" aria-label="Открыть сайт KROM Detailing в новой вкладке">Открыть сайт <span aria-hidden="true">↗</span></a>
     </article>
     <article class="case">
       <button class="monitor" aria-label="Увеличить скриншот German ART" aria-haspopup="dialog">
-        <img src="/art.webp" width="1440" height="900" loading="lazy" alt="German ART. Аэрография с тигром на главной странице студии">
+        <picture><img src="/art.webp" width="1440" height="900" loading="lazy" alt="German ART. Аэрография с тигром на главной странице студии"></picture>
         <span aria-hidden="true">Увеличить ⤢</span>
       </button>
       <div class="tags"><span>Корпоративный</span>Демо-проект</div>
       <h3>German ART</h3>
       <p>Показать роспись машин и интерьеров, чтобы клиент мог выбрать стиль.</p>
-      <a class="visit" href="https://patr1k66.github.io/german-art-studio3/" target="_blank" rel="noopener" aria-label="Открыть сайт German ART в новой вкладке">Открыть сайт ↗</a>
+      <a class="visit" href="https://patr1k66.github.io/german-art-studio3/" target="_blank" rel="noopener" aria-label="Открыть сайт German ART в новой вкладке">Открыть сайт <span aria-hidden="true">↗</span></a>
     </article>
     <article class="case">
       <button class="monitor" aria-label="Увеличить скриншот APEX Detailing" aria-haspopup="dialog">
-        <img src="/apex.webp" width="1440" height="900" loading="lazy" alt="APEX Detailing. Красный спорткар и меню услуг детейлинг-центра">
+        <picture><img src="/apex.webp" width="1440" height="900" loading="lazy" alt="APEX Detailing. Красный спорткар и меню услуг детейлинг-центра"></picture>
         <span aria-hidden="true">Увеличить ⤢</span>
       </button>
       <div class="tags"><span>Лендинг</span>Демо-проект</div>
       <h3>APEX Detailing</h3>
       <p>Собрать услуги студии на одной странице и упростить запись.</p>
-      <a class="visit" href="https://patr1k66.github.io/apex-detailing/" target="_blank" rel="noopener" aria-label="Открыть сайт APEX Detailing в новой вкладке">Открыть сайт ↗</a>
+      <a class="visit" href="https://patr1k66.github.io/apex-detailing/" target="_blank" rel="noopener" aria-label="Открыть сайт APEX Detailing в новой вкладке">Открыть сайт <span aria-hidden="true">↗</span></a>
     </article>
   </div>
   <dialog aria-label="Скриншот проекта"><button aria-label="Закрыть" class="close">×</button><img width="1440" height="900" alt=""></dialog>
@@ -112,7 +113,7 @@
 </section>
 <section class="wrap block split process">
   <h2>От идеи <br>до запуска</h2>
-  <ol>
+  <ol role="list">
     <li><h3>Обсуждаем задачу</h3><p>Вы рассказываете о проекте. Я уточняю детали и предлагаю формат сайта.</p></li>
     <li><h3>Смотрим прототип</h3><p>Показываю структуру и первый экран. Вместе решаем, что изменить до разработки.</p></li>
     <li><h3>Запускаем сайт</h3><p>Верстаю страницы, подключаю формы, проверяю сайт на разных экранах и помогаю с публикацией.</p></li>
@@ -143,6 +144,7 @@
       <label>Telegram или почта<input name="Контакт" autocomplete="off" spellcheck="false" autocapitalize="none" required maxlength="150" pattern="(@[a-zA-Z0-9_]{4,32}|[^\s@]+@[^\s@]+\.[^\s@]+)" title="@username или name@example.com" placeholder="@username или name@example.com"></label>
       <label>О проекте<textarea name="Проект" required maxlength="3000" rows="3" placeholder="Чем вы занимаетесь и какой сайт вам нужен?"></textarea></label>
       <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+      <input type="hidden" name="_blacklist" value="buy backlinks,cheap backlinks,guaranteed google rankings,buy followers,накрутка подписчиков,купить базу номеров,массовая рассылка по базам">
       <input type="hidden" name="_subject" value="Заявка на сайт с портфолио Patr1k">
       <input type="hidden" name="_template" value="table">
       <button class="primary pill">Отправить заявку <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></button>

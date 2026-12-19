@@ -1,29 +1,25 @@
+import {setupMotion} from './motion.js'
+
 const $=selector=>document.querySelector(selector)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const mascot=$('.mascot')
 const canvas=$('canvas')
-let loaded=false
-async function start(){
-  if(loaded)return
-  loaded=true
-  try{
-    const {mount}=await import('./model.js')
-    mount(canvas,reduced)
-    mascot.classList.add('ready')
-  }catch{
-    mascot.disabled=true
-    mascot.removeAttribute('title')
-  }
+let model, automatic=false, greetingTimer
+function loadMascot(){
+  return model ??= import('./model.js').then(({mount})=>mount(canvas)).catch(()=>null)
 }
-if(!reduced.matches)start()
-else {
-  mascot.addEventListener('click',async()=>{
-    if(!loaded){await start();if(!mascot.disabled)mascot.click()}
-  })
-  reduced.addEventListener('change',start,{once:true})
+async function updateMascot(enabled){
+  automatic=enabled
+  if(enabled||model)(await loadMascot())?.run(automatic)
 }
+mascot.addEventListener('click',async()=>{
+  const character=await loadMascot()
+  if(character&&!canvas.getContext('webgl2')?.isContextLost())return character.wave()
+  mascot.classList.add('greeting')
+  clearTimeout(greetingTimer)
+  greetingTimer=setTimeout(()=>mascot.classList.remove('greeting'),2000)
+})
 canvas.addEventListener('webglcontextlost',()=>mascot.classList.remove('ready'))
-canvas.addEventListener('webglcontextrestored',()=>mascot.classList.add('ready'))
 for(const [x,y,d] of [[4,27,16],[2,67,32],[9,79,10],[42,19,24],[46,24,11],[52,42,37],[49,73,17],[56,68,8],[58,25,12],[83,17,17],[91,32,46],[94,26,15],[88,39,10],[92,68,24],[96,65,11],[53,87,24],[30,84,7],[13,18,9]]){
   const b=document.createElement('i')
   b.style.cssText='left:'+x+'%;top:'+y+'%;width:'+d+'px;animation-delay:-'+x%15+'s'
@@ -51,13 +47,7 @@ for(const button of document.querySelectorAll('.monitor')){
 }
 dialog.onclick=e=>{if(e.target.tagName!=='IMG')dialog.close()}
 
-const motion=$('#motion')
-motion.hidden=reduced.matches
-motion.onclick=()=>{
-  const paused=document.body.classList.toggle('paused')
-  motion.textContent=paused?'Продолжить':'Пауза'
-  motion.setAttribute('aria-pressed',String(paused))
-}
+setupMotion(reduced,updateMascot)
 let timer
 $('#copy').onclick=async()=>{
   const toast=$('#toast')
@@ -119,10 +109,26 @@ sound.onclick=async()=>{
   sound.lastChild.textContent=on?'Звук вкл.':'Звук выкл.'
 }
 const form=$('form'),status=$('#result'),send=$('form button')
+const cooldownKey='patr1k:lastSubmission'
+let lastSent=0
+try{lastSent=Number(localStorage.getItem(cooldownKey))||0}catch{}
 form.onsubmit=async e=>{
   e.preventDefault()
   if(send.disabled)return
   const fields=Object.fromEntries(new FormData(form))
+  if(fields._honey)return
+  const remaining=Math.ceil((lastSent+30000-Date.now())/1000)
+  if(remaining>0){
+    status.className='failure'
+    status.textContent='Заявка уже отправлена. Повторить можно через '+remaining+' с.'
+    return
+  }
+  const content=[fields['Имя'],fields['Контакт'],fields['Проект']].join(' ').toLowerCase()
+  if(fields._blacklist.split(',').some(term=>content.includes(term.trim()))){
+    status.className='failure'
+    status.textContent='Сообщение похоже на рекламу. Переформулируйте описание проекта.'
+    return
+  }
   if(!fields['Проект'].trim()){
     status.textContent='Расскажите немного о проекте.'
     $('textarea').focus()
@@ -140,6 +146,8 @@ form.onsubmit=async e=>{
     if(!response.ok||String(result.success)!=='true'||/activat|confirm/i.test(result.message||''))throw Error()
     status.textContent='Заявка отправлена. Спасибо! Отвечу по указанному контакту.'
     status.className='success'
+    lastSent=Date.now()
+    try{localStorage.setItem(cooldownKey,String(lastSent))}catch{}
     form.reset()
     kind.hidden=format.disabled=true
   }catch{

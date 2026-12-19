@@ -161,7 +161,7 @@ function character(scene){
     }
   }
 }
-export function mount(canvas,reduce){
+export function mount(canvas){
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:false})
   const size=Math.min(1050,Math.max(650,Math.round(canvas.clientWidth*devicePixelRatio*1.2)))
   renderer.setSize(size,size,false)
@@ -183,24 +183,42 @@ export function mount(canvas,reduce){
   renderer.shadowMap.enabled=true
   const pose=character(scene)
   scene.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true})
-  let waving=-10,next=6,look=0,target=0,visible=true,last=-1
+  let waving=-10,next=6,look=0,target=0,last=-1
+  let visible=false, enabled=false, frame=0
   const button=canvas.parentElement
-  button.addEventListener('click',()=>{waving=performance.now()/1000;next=waving+13})
-  document.addEventListener('pointermove',e=>{target=e.clientX/innerWidth*2-1})
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting}).observe(canvas)
+  let manual=false
+  function wave(){
+    waving=performance.now()/1000
+    next=waving+13
+    manual=true
+    sync()
+  }
+  function follow(e){target=e.clientX/innerWidth*2-1}
+  function sync(){
+    if(enabled&&visible)document.addEventListener('pointermove',follow)
+    else document.removeEventListener('pointermove',follow)
+    if((enabled||manual)&&visible){
+      if(!frame)frame=requestAnimationFrame(render)
+    }else{
+      cancelAnimationFrame(frame)
+      frame=0
+    }
+  }
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas)
   function render(time){
-    requestAnimationFrame(render)
+    frame=requestAnimationFrame(render)
     const t=time/1000
-    if(document.body.classList.contains('paused')||!visible||t-last<.03||(reduce.matches&&last>=0&&t-waving>2.4))return
+    if(t-last<.03)return
     last=t
-    if(t>=next&&!reduce.matches){waving=t;next=t+12+Math.random()*6}
+    if(t>=next){waving=t;next=t+12+Math.random()*6}
     look+=(target-look)*.08
     const w=Math.max(0,Math.min(1,(t-waving)*3,(waving+2.15-t)*3))
-    pose(reduce.matches&&w===0?0:t,w*w*(3-2*w),reduce.matches?0:look)
+    pose(enabled?t:Math.min(t-waving,2.15),w*w*(3-2*w),enabled?look:0)
     renderer.render(scene,camera)
-    if(!canvas.style.opacity)canvas.style.opacity='1'
+    if(!button.classList.contains('ready')&&!renderer.getContext().isContextLost())button.classList.add('ready')
+    if(manual&&t-waving>=2.15){manual=false;sync()}
   }
-  render(0)
+  return {wave,run(running){enabled=running;manual=false;sync()}}
 }
 
 
