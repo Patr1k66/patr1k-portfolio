@@ -106,7 +106,7 @@ export function mount(canvas, motion) {
   stack.frustumCulled = false
   scene.add(stack)
   const part = new Object3D()
-  let enabled = motion.matches
+  let enabled = true
   const toggle = document.createElement('button')
   toggle.type = 'button'
   toggle.className = 'motion-toggle'
@@ -149,7 +149,7 @@ export function mount(canvas, motion) {
     elapsed += dt
     sinceDraw += dt
     if (elapsed < 1000/fps - 1) return
-    time += Math.min(sinceDraw,65)/1000
+    time += Math.min(sinceDraw,65)/1000 * (motion.matches ? 1 : .55)
     sinceDraw = 0
     elapsed = Math.min(elapsed - 1000/fps, 1000/fps - 1)
     slow = dt > 40 ? slow+1 : Math.max(0,slow-.25)
@@ -189,26 +189,13 @@ export function mount(canvas, motion) {
       gsap.ticker.remove(tick)
       intro.pause()
       gsap.killTweensOf(pose)
-      if (!enabled && !motion.matches && !started) {
-        intro.progress(1)
-        pose.x = pose.y = pose.fan = time = 0
-        draw()
-      }
     }
   }
   document.addEventListener('visibilitychange',sync)
-  let started = false
   toggle.onclick = () => {
     enabled = !enabled
-    if (enabled && !started && !motion.matches) intro.pause(0)
-    started = true
     sync()
   }
-  motion.addEventListener('change',()=>{
-    enabled = motion.matches
-    started = false
-    sync()
-  })
   sync()
   new IntersectionObserver(([entry])=>{
     visible = entry.isIntersecting
