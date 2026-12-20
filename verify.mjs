@@ -38,7 +38,7 @@ for(const [width,height] of [[390,844],[1440,900],[1280,800],[768,1024],[360,800
  assert.equal(await page.locator('#services article').count(),6)
  assert.equal(await page.locator('details').count(),7)
  assert(await page.isHidden('[name="_honey"]'))
- assert(await page.evaluate(()=>Array.from(document.links).every(a=>a.origin!==location.origin||!a.hash||document.getElementById(a.hash.slice(1)))))
+ assert(await page.evaluate(()=>Array.from(document.links).every(a=>a.origin!==location.origin||a.pathname!==location.pathname||!a.hash||document.getElementById(a.hash.slice(1)))))
  if(width===390){
   await page.tap('.menu')
   await page.keyboard.press('Escape')
