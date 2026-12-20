@@ -308,3 +308,27 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
   *,*:before,*:after,dialog::backdrop{animation:none!important;transition:none!important}
   .glass:hover{transform:none}
 }
+
+.case.featured{
+  --lime:#d6ff00;
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:1.75fr 1fr;
+  align-items:center;
+  gap:clamp(24px,3vw,54px);
+  padding:clamp(16px,2vw,34px);
+  border-radius:32px;
+  background:linear-gradient(115deg,#090b10,#081932);
+  border:1px solid #ffffff30;
+}
+.featured .monitor{background:none;padding:0}
+.featured .tags{margin-top:0}
+.featured .tags span{color:var(--lime);border-color:#d6ff0066}
+.featured h3{font-size:clamp(26px,3.8vw,64px);line-height:1.1}
+.featured p{margin:16px 0 24px}
+.featured .visit{background:var(--lime);color:#09101c;border:none;padding:0 24px;min-height:50px}
+.featured .visit:hover{background:white}
+@media(max-width:960px){
+  .case.featured{grid-template-columns:100%}
+  .featured h3{font-size:clamp(26px,7vw,46px)}
+}
