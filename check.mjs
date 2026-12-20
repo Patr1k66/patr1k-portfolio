@@ -1,22 +1,21 @@
 import {chromium} from 'playwright'
 import sharp from 'sharp'
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
-const page=await browser.newPage({viewport:{width:1440,height:900}})
-page.on('pageerror',console.error)
-page.on('console',m=>console.log(m.text().slice(0,150)))
-await page.goto('http://localhost:5182/')
-await page.waitForSelector('.ready',{timeout:15000})
-await page.waitForTimeout(600)
-const url=await page.locator('canvas').evaluate(c=>new Promise(resolve=>{function capture(){const url=c.toDataURL();if(url.length>90000)resolve(url);else requestAnimationFrame(capture)}capture()}))
-await sharp(Buffer.from(url.split(',')[1],'base64')).webp({quality:95}).toFile('public/mascot.webp')
-await page.emulateMedia({reducedMotion:'reduce'})
-await page.reload()
-await page.waitForTimeout(600)
-for(const [width,height] of [[1440,900],[390,844],[1280,720],[768,1024],[320,640]]){
- await page.setViewportSize({width,height})
- await page.waitForTimeout(200)
- console.log(width,await page.evaluate(()=>[document.body.scrollWidth,document.querySelector('.hero').offsetHeight]))
- await sharp(await page.screenshot()).resize(Math.min(width,1100)).png().toFile('.taste-skill/'+width+'.png')
+import {mkdir} from 'node:fs/promises'
+await mkdir('.taste-skill',{recursive:true})
+const browser=await chromium.launch({channel:'chrome'})
+const p=await browser.newPage({reducedMotion:'reduce'})
+p.on('pageerror',console.error)
+await p.goto('http://localhost:5182/patr1k-portfolio/')
+await p.evaluate(()=>document.fonts.ready)
+for(const width of [1440,390,320,768,1200]){
+ await p.setViewportSize({width,height:width===1200?630:900})
+ if(width===1200)await p.addStyleTag({content:'header{height:74px}.hero{padding:42px 0}.object{width:52%;right:-2%}h1{margin:16px 0}.actions{margin-top:24px}#projects{border:none}'})
+ const png=await p.screenshot()
+ await sharp(png).resize(Math.min(width,870)).toFile('.taste-skill/'+width+'.png')
+ if(width===1200)await sharp(await p.screenshot({clip:{x:0,y:0,width:1200,height:630}})).jpeg({quality:90}).toFile('public/cover.jpg')
 }
+await p.evaluate(()=>document.querySelectorAll('img[src]').forEach(i=>i.loading='eager'))
+await p.waitForTimeout(300)
+await sharp(await p.screenshot({fullPage:true})).resize(380).toFile('.taste-skill/full.png')
 await browser.close()
 

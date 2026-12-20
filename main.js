@@ -1,53 +1,37 @@
-import {setupMotion} from './motion.js'
-
-const $=selector=>document.querySelector(selector)
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const mascot=$('.mascot')
-const canvas=$('canvas')
-let model, automatic=false, greetingTimer
-function loadMascot(){
-  return model ??= import('./model.js').then(({mount})=>mount(canvas)).catch(()=>null)
+const $ = selector => document.querySelector(selector)
+const menu = $('.menu')
+function toggle(open) {
+  menu.setAttribute('aria-expanded', String(open))
 }
-async function updateMascot(enabled){
-  automatic=enabled
-  if(enabled||model)(await loadMascot())?.run(automatic)
-}
-mascot.addEventListener('click',async()=>{
-  const character=await loadMascot()
-  if(character&&!canvas.getContext('webgl2')?.isContextLost())return character.wave()
-  mascot.classList.add('greeting')
-  clearTimeout(greetingTimer)
-  greetingTimer=setTimeout(()=>mascot.classList.remove('greeting'),2000)
+menu.onclick = () => toggle(menu.getAttribute('aria-expanded') !== 'true')
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggle(false)
 })
-canvas.addEventListener('webglcontextlost',()=>mascot.classList.remove('ready'))
-for(const [x,y,d] of [[4,27,16],[2,67,32],[9,79,10],[42,19,24],[46,24,11],[52,42,37],[49,73,17],[56,68,8],[58,25,12],[83,17,17],[91,32,46],[94,26,15],[88,39,10],[92,68,24],[96,65,11],[53,87,24],[30,84,7],[13,18,9]]){
-  const b=document.createElement('i')
-  b.style.cssText='left:'+x+'%;top:'+y+'%;width:'+d+'px;animation-delay:-'+x%15+'s'
-  $('.water').append(b)
-}
-const menu=$('.menu')
-function toggle(open){
-  $('#nav').classList.toggle('open',open)
-  menu.setAttribute('aria-expanded',String(open))
-}
-document.addEventListener('click',e=>toggle(menu.contains(e.target)&&menu.getAttribute('aria-expanded')!=='true'))
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&$('#nav').classList.contains('open')){toggle(false);menu.focus()}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    toggle(false)
+    menu.focus()
+  }
+})
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('header')) toggle(false)
 })
 
-const dialog=$('dialog')
-for(const button of document.querySelectorAll('.monitor')){
-  button.onclick=()=>{
-    const source=button.querySelector('img')
-    const image=dialog.querySelector('img')
-    image.alt=source.alt
-    image.src=source.src
+const dialog = $('dialog')
+for (const preview of document.querySelectorAll('.preview')) {
+  preview.onclick = () => {
+    const image = preview.querySelector('img')
+    $('dialog img').src = image.src
+    $('dialog img').alt = image.alt
+    $('dialog a').href = preview.parentElement.querySelector('a').href
     dialog.showModal()
   }
 }
-dialog.onclick=e=>{if(e.target.tagName!=='IMG')dialog.close()}
+$('dialog button').onclick = () => dialog.close()
+dialog.onclick = event => {
+  if (event.target === dialog) dialog.close()
+}
 
-setupMotion(reduced,updateMascot)
 let timer
 $('#copy').onclick=async()=>{
   const toast=$('#toast')
@@ -64,49 +48,6 @@ $('#copy').onclick=async()=>{
     toast.textContent='Ник выделен. Скопируйте его вручную.'
   }
   timer=setTimeout(()=>toast.textContent='',2600)
-}
-const kind=$('#kind'),format=kind.querySelector('input')
-for(const link of document.querySelectorAll('a[href="#brief"]')){
-  link.onclick=()=>{
-    const service=link.closest('article')
-    kind.hidden=format.disabled=!service
-    format.value=service?.querySelector('h3').textContent||''
-  }
-}
-
-// Low-pass filtered surf with occasional bubbles. Audio starts only on request.
-let ctx
-const sound=$('#sound')
-sound.onclick=async()=>{
-  if(!ctx){
-    ctx=new AudioContext()
-    const buffer=ctx.createBuffer(1,ctx.sampleRate*6,ctx.sampleRate)
-    const data=buffer.getChannelData(0)
-    for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
-    const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain()
-    noise.buffer=buffer
-    noise.loop=true
-    filter.frequency.value=420
-    gain.gain.value=.21
-    noise.connect(filter).connect(gain).connect(ctx.destination)
-    noise.start()
-    setInterval(()=>{
-      if(ctx.state!=='running'||Math.random()<.62)return
-      const osc=ctx.createOscillator(),env=ctx.createGain(),t=ctx.currentTime
-      osc.frequency.value=320+Math.random()*350
-      osc.frequency.exponentialRampToValueAtTime(osc.frequency.value*1.55,t+.1)
-      env.gain.setValueAtTime(0,t)
-      env.gain.linearRampToValueAtTime(.019,t+.01)
-      env.gain.exponentialRampToValueAtTime(.0001,t+.13)
-      osc.connect(env).connect(ctx.destination)
-      osc.start();osc.stop(t+.15)
-    },580)
-  }
-  const on=sound.getAttribute('aria-pressed')==='false'
-  if(on)await ctx.resume()
-  else await ctx.suspend()
-  sound.setAttribute('aria-pressed',String(on))
-  sound.lastChild.textContent=on?'Звук вкл.':'Звук выкл.'
 }
 const form=$('form'),status=$('#result'),send=$('form button')
 const cooldownKey='patr1k:lastSubmission'
@@ -149,7 +90,7 @@ form.onsubmit=async e=>{
     lastSent=Date.now()
     try{localStorage.setItem(cooldownKey,String(lastSent))}catch{}
     form.reset()
-    kind.hidden=format.disabled=true
+
   }catch{
     status.className='failure'
     status.textContent='Не удалось подтвердить отправку. Попробуйте ещё раз или '
@@ -160,4 +101,3 @@ form.onsubmit=async e=>{
     status.append(link)
   }finally{send.disabled=false}
 }
-
