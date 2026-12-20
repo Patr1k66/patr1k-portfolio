@@ -104,6 +104,15 @@ $('#copy').onclick=async()=>{
   timer=setTimeout(()=>toast.textContent='',2600)
 }
 const form=$('form'),status=$('#result'),send=$('form button')
+const contact=form.elements.namedItem('Контакт')
+const project=form.elements.namedItem('Проект')
+contact.addEventListener('change',()=>{
+  contact.value=contact.value.trim()
+  contact.setCustomValidity('')
+})
+contact.oninvalid=()=>contact.setCustomValidity('Укажите Telegram в формате @username или почту в формате name@example.com.')
+contact.oninput=()=>contact.setCustomValidity('')
+project.oninput=()=>project.setCustomValidity('')
 const cooldownKey='patrik-studio:lastSubmission'
 let lastSent=0
 try{lastSent=Number(localStorage.getItem(cooldownKey))||0}catch{}
@@ -125,8 +134,9 @@ form.onsubmit=async e=>{
     return
   }
   if(!fields['Проект'].trim()){
-    status.textContent='Расскажите немного о проекте.'
-    $('textarea').focus()
+    status.textContent=''
+    project.setCustomValidity('Расскажите немного о проекте.')
+    project.reportValidity()
     return
   }
   send.disabled=true
@@ -137,13 +147,18 @@ form.onsubmit=async e=>{
       method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify(fields),signal:AbortSignal.timeout(15000)
     })
+    if(response.status===429){
+      status.className='failure'
+      status.textContent='Слишком много запросов. Попробуйте позже или напишите в Telegram.'
+      return
+    }
     const result=await response.json()
     if(!response.ok||String(result.success)!=='true'||/activat|confirm/i.test(result.message||''))throw Error()
     status.textContent='Заявка отправлена. Спасибо! Отвечу по указанному контакту.'
     status.className='success'
     lastSent=Date.now()
     try{localStorage.setItem(cooldownKey,String(lastSent))}catch{}
-    form.reset()
+    if(contact.value===fields['Контакт'] && project.value===fields['Проект'])form.reset()
 
   }catch{
     status.className='failure'

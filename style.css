@@ -164,7 +164,14 @@ h1{font-size:min(6.6vw,102px);line-height:1.04}
 .estimate{color:#204fc9;font-weight:700;min-height:44px}
 #services h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #services h3 span{font-size:clamp(18px,1.55vw,24px);letter-spacing:-.025em;font-weight:650;color:#204fc9;white-space:nowrap}
-#contacts{scroll-margin-top:48px}
+#contacts,#brief{scroll-margin-top:48px}
+input[hidden],.mobile-tg{display:none}
+@media(max-width:730px){
+  .mobile-tg{
+    display:flex;justify-content:center;margin-top:40px;min-height:48px;
+    color:#b8d0ff;border:1px solid #55585f;border-radius:6px;font-weight:650
+  }
+}
 .handle{margin-bottom:12px;gap:6px}
 .handle .primary{font-size:16px;gap:10px}
 .handle svg{transform:none}

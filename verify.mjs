@@ -24,7 +24,10 @@ for(const width of [390,1440]){
  }
  await page.emulateMedia({reducedMotion:'reduce'})
  assert.equal(await page.locator('h1').count(),1)
- assert.equal(await page.locator('.gallery a').count(),8)
+ assert.equal(await page.locator('.gallery a').count(),10)
+ assert.equal(await page.locator('#services article').count(),5)
+ assert.equal(await page.locator('details').count(),7)
+ assert(await page.isHidden('[name="_honey"]'))
  assert(await page.evaluate(()=>Array.from(document.links).every(a=>!a.hash||document.getElementById(a.hash.slice(1)))))
  if(width===390){
   await page.tap('.menu')
@@ -33,6 +36,7 @@ for(const width of [390,1440]){
   await page.tap('.menu')
   await page.tap('nav a')
   assert(await page.isHidden('nav'))
+  assert(await page.isVisible('.mobile-tg'))
  }
  for(const preview of await page.locator('.preview').all()){
   await preview.click()
@@ -61,14 +65,19 @@ for(const width of [390,1440]){
  await page.click('#copy')
  await page.waitForFunction(()=>document.querySelector('#toast').textContent.length>0)
  await page.fill('input[name="Контакт"]','test@example.org')
- await page.fill('textarea','Тестовая заявка')
  let success=false
  await page.route('https://formsubmit.co/**',r=>r.fulfill({json:{success}}))
+ await page.fill('textarea','   ')
+ await page.click('form button')
+ assert(await page.locator('textarea').evaluate(t=>!t.validity.valid))
+ await page.fill('textarea','Тестовая заявка')
  await page.click('form button')
  await page.waitForSelector('#result.failure a')
+ assert.equal(await page.inputValue('textarea'),'Тестовая заявка')
  success=true
  await page.click('form button')
  await page.waitForSelector('#result.success')
+ assert.equal(await page.inputValue('textarea'),'')
  for(const w of [320,360,375,390,430,730,731,768,890,891,1024,1280,1440,1920,2048,2560]){
   await page.setViewportSize({width:w,height:844})
   assert(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),String(w))
