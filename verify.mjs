@@ -7,6 +7,7 @@ try{
 for(const width of [390,1440]){
  const page=await browser.newPage({viewport:{width,height:844},isMobile:width===390,hasTouch:width===390})
  page.setDefaultTimeout(7500)
+ page.on('console',message=>{if(message.type()==='error')errors.push(message.text().slice(0,120))})
  page.on('pageerror',e=>errors.push(e.message))
  page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
  await page.addInitScript(()=>{
@@ -17,6 +18,10 @@ for(const width of [390,1440]){
  await page.goto(url)
  await page.waitForTimeout(1500)
  console.log(width,await page.evaluate(()=>({...metrics,bytes:performance.getEntriesByType('resource').reduce((n,r)=>n+r.transferSize,0)})))
+ if(width===1440){
+  await page.mouse.move(900,400)
+  await page.waitForFunction(()=>document.querySelector('.object').style.translate)
+ }
  await page.emulateMedia({reducedMotion:'reduce'})
  assert.equal(await page.locator('h1').count(),1)
  assert.equal(await page.locator('.gallery a').count(),8)
@@ -36,10 +41,25 @@ for(const width of [390,1440]){
   await page.keyboard.press('Escape')
   assert(await preview.evaluate(e=>document.activeElement===e))
  }
+ await page.click('.preview')
+ await page.click('[aria-label="Предыдущий проект"]')
+ assert.equal(await page.textContent('#project-name'),'KRAFTWERK')
+ await page.click('[aria-label="Следующий проект"]')
+ assert.equal(await page.textContent('#project-name'),'VERRA')
+ if(width===390){
+  await page.tap('.zoom-toggle')
+  assert(await page.locator('.zoom').evaluate(e=>e.scrollWidth>e.clientWidth))
+  await page.tap('.zoom-toggle')
+ }
+ await page.click('[aria-label="Закрыть"]')
  for(const summary of await page.locator('summary').all())await summary.click()
  await page.click('.primary')
  assert(page.url().endsWith('#contacts'))
- await page.fill('input[name="Имя"]','Тест')
+ assert.equal(await page.locator('form :required').count(),2)
+ await page.fill('input[name="Контакт"]','wrong')
+ assert.equal(await page.locator('form').evaluate(f=>f.checkValidity()),false)
+ await page.click('#copy')
+ await page.waitForFunction(()=>document.querySelector('#toast').textContent.length>0)
  await page.fill('input[name="Контакт"]','test@example.org')
  await page.fill('textarea','Тестовая заявка')
  let success=false
@@ -49,9 +69,15 @@ for(const width of [390,1440]){
  success=true
  await page.click('form button')
  await page.waitForSelector('#result.success')
- for(const w of [320,360,375,390,430,730,731,768,890,891,1024,1280,1440,1920]){
+ for(const w of [320,360,375,390,430,730,731,768,890,891,1024,1280,1440,1920,2048,2560]){
   await page.setViewportSize({width:w,height:844})
   assert(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),String(w))
+ }
+ await page.click('footer a:last-child')
+ assert(page.url().endsWith('#home'))
+ for(const item of await page.locator('nav a,.actions a').all()){
+  await item.click()
+  assert(page.url().endsWith(await item.getAttribute('href')))
  }
  await page.close()
 }

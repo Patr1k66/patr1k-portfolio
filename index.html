@@ -2,23 +2,26 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; connect-src 'self' https://formsubmit.co; form-action https://formsubmit.co; img-src 'self' data:">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101113">
-  <title>Patr1k — разработка сайтов для бизнеса</title>
-  <meta name="description" content="Разрабатываю лендинги, корпоративные сайты и интернет-магазины. Посмотрите примеры работ и расскажите, какой сайт нужен вашему бизнесу.">
+  <title>PATRIK Studio — разработка сайтов для бизнеса</title>
+  <meta name="description" content="Независимый веб-разработчик. Лендинги от 7 000 ₽, редизайн витрины от 15 000 ₽, интернет-магазины от 20 000 ₽. Покажу сайт до публикации.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="Patr1k">
-  <meta property="og:title" content="Patr1k — разработка сайтов для бизнеса">
-  <meta property="og:description" content="Разрабатываю лендинги, корпоративные сайты и интернет-магазины. Посмотрите примеры работ и расскажите, какой сайт нужен вашему бизнесу.">
+  <meta property="og:site_name" content="PATRIK Studio">
+  <meta property="og:title" content="PATRIK Studio — разработка сайтов для бизнеса">
+  <meta property="og:description" content="Независимый веб-разработчик. Лендинги от 7 000 ₽, редизайн витрины от 15 000 ₽, интернет-магазины от 20 000 ₽. Покажу сайт до публикации.">
   <meta property="og:url" content="https://patr1k66.github.io/patr1k-portfolio/">
   <meta property="og:image" content="https://patr1k66.github.io/patr1k-portfolio/cover.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Patr1k — разработка сайтов для бизнеса.">
+  <meta property="og:image:alt" content="PATRIK Studio — разработка сайтов для бизнеса.">
   <link rel="canonical" href="https://patr1k66.github.io/patr1k-portfolio/">
-  <link rel="icon" href="/mark.svg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/main.js"></script>
 </head>
@@ -26,79 +29,100 @@
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
   <symbol id="telegram" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M20.9 3.3 2.8 10.5q-2.8 1.1-.1 2l4.6 1.4q.9.3 1.8-.3l8.5-5.4q1-.5.4.3l-6.6 6.1q-1.2 1 0 1.9l6.2 4.1q1.8 1.1 2.2-1l2.8-15q.2-2-1.7-1.3Z"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
-  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
 </svg>
 
 <a class="skip" href="#intro">Перейти к содержанию</a>
 <header class="wrap">
-  <a class="brand" href="#home"><img src="/mark.svg" width="32" height="32" alt="">Patr1k</a>
+  <a class="brand" href="#home"><img src="/mark.svg" width="32" height="32" alt=""><span>PATRIK <em>Studio</em></span></a>
   <button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"></button>
-  <nav id="nav"><a href="#projects">Проекты</a><a href="#services">Услуги</a><a href="#process">Этапы работы</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
-  <a class="tg" href="https://t.me/patr1k_ceo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#telegram"/></svg>Telegram</a>
+  <nav id="nav"><a href="#projects">Проекты</a><a href="#services">Услуги и цены</a><a href="#process">Этапы работы</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
+  <a class="tg" aria-label="Telegram" href="https://t.me/patr1k_ceo" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#telegram"/></svg>Telegram</a>
 </header>
 <main>
 <section class="hero wrap" id="intro" tabindex="-1">
   <div>
-    <div class="role">Веб-разработчик</div>
-    <h1>Сайты для <br>бизнеса<span>.</span></h1>
-    <p>Разрабатываю лендинги, корпоративные сайты и интернет-магазины. Продумываю структуру, создаю дизайн и запускаю сайт.</p>
-    <div class="actions"><a class="primary ts-button" href="#contacts">Обсудить проект <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#projects">Мои работы <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="role">Независимый веб-разработчик</div>
+    <h1>Создаю сайты <br>для бизнеса<span>.</span></h1>
+    <p>Разработаю лендинг или магазин, обновлю ваш сайт. Перед запуском пришлю ссылку, чтобы вы сами проверили, как оформить заказ или оставить заявку.</p>
+    <div class="actions"><a class="primary ts-button" href="#contacts">Обсудить проект <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#projects">Проекты <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
   </div>
-  <img class="object" src="/structure.webp" width="1500" height="1500" alt="" fetchpriority="high">
+  <img class="object" src="/structure.webp" srcset="/structure-sm.webp 768w, /structure.webp 1500w" sizes="(max-width:730px) min(90vw,420px), min(50vw,766px)" width="1500" height="1500" alt="" fetchpriority="high">
 </section>
 <section class="wrap block" id="projects">
   <h2>Избранные проекты</h2>
   <div class="gallery">
     <article>
-      <button class="preview" aria-label="Увеличить превью VERRA" aria-haspopup="dialog"><img src="/verra-storefront.webp" width="1440" height="900" loading="lazy" fetchpriority="low" alt="VERRA. Зимняя коллекция Après Ski на фоне гор"><span aria-hidden="true">⤢</span></button>
-      <div class="caption"><h3><a href="https://patr1k66.github.io/verra-storefront/" target="_blank" rel="noopener">VERRA <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3><small>Демо-проект</small></div>
+      <button class="preview" aria-label="Увеличить превью VERRA" aria-haspopup="dialog"><img src="/verra-storefront.webp" width="1440" height="900" srcset="/verra-storefront-sm.webp 720w, /verra-storefront.webp 1440w" sizes="(max-width:730px) 90vw, min(43vw,650px)" loading="lazy" fetchpriority="low" alt="VERRA. Зимняя коллекция Après Ski на фоне гор"><span aria-hidden="true">⤢</span></button>
+      <div class="caption"><h3>VERRA</h3><small>Демо-проект</small></div>
       <p>Магазин женской одежды. Покупатель может рассмотреть готовый образ и собрать свой комплект.</p>
+      <a class="visit" aria-label="Открыть сайт VERRA в новой вкладке" href="https://patr1k66.github.io/verra-storefront/" target="_blank" rel="noopener noreferrer">Открыть сайт <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </article>
     <article>
-      <button class="preview" aria-label="Увеличить превью KROM Detailing" aria-haspopup="dialog"><img src="/krom.webp" width="1440" height="900" loading="lazy" fetchpriority="low" alt="KROM Detailing. Чёрный Porsche и кнопка расчёта стоимости"><span aria-hidden="true">⤢</span></button>
-      <div class="caption"><h3><a href="https://patr1k66.github.io/krom-detailing/" target="_blank" rel="noopener">KROM Detailing <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3><small>Демо-проект</small></div>
+      <button class="preview" aria-label="Увеличить превью KROM Detailing" aria-haspopup="dialog"><img src="/krom.webp" width="1440" height="900" srcset="/krom-sm.webp 720w, /krom.webp 1440w" sizes="(max-width:730px) 90vw, min(43vw,650px)" loading="lazy" fetchpriority="low" alt="KROM Detailing. Чёрный Porsche и кнопка расчёта стоимости"><span aria-hidden="true">⤢</span></button>
+      <div class="caption"><h3>KROM Detailing</h3><small>Демо-проект</small></div>
       <p>Лендинг студии детейлинга с подбором услуг и расчётом стоимости ухода за автомобилем.</p>
+      <a class="visit" aria-label="Открыть сайт KROM Detailing в новой вкладке" href="https://patr1k66.github.io/krom-detailing/" target="_blank" rel="noopener noreferrer">Открыть сайт <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </article>
     <article>
-      <button class="preview" aria-label="Увеличить превью Floré" aria-haspopup="dialog"><img src="/flore.webp" width="1440" height="900" loading="lazy" fetchpriority="low" alt="Витрина цветочной студии с букетом пионов"><span aria-hidden="true">⤢</span></button>
-      <div class="caption"><h3><a href="https://patr1k66.github.io/flore-storefront/" target="_blank" rel="noopener">Floré <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3><small>Демо-проект</small></div>
+      <button class="preview" aria-label="Увеличить превью Floré" aria-haspopup="dialog"><img src="/flore.webp" width="1440" height="900" srcset="/flore-sm.webp 720w, /flore.webp 1440w" sizes="(max-width:730px) 90vw, min(43vw,650px)" loading="lazy" fetchpriority="low" alt="Витрина цветочной студии с букетом пионов"><span aria-hidden="true">⤢</span></button>
+      <div class="caption"><h3>Floré</h3><small>Демо-проект</small></div>
       <p>Цветочный магазин. Можно выбрать размер букета и добавить к заказу открытку со своим текстом.</p>
+      <a class="visit" aria-label="Открыть сайт Floré в новой вкладке" href="https://patr1k66.github.io/flore-storefront/" target="_blank" rel="noopener noreferrer">Открыть сайт <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </article>
     <article>
-      <button class="preview" aria-label="Увеличить превью VOLT ZERO" aria-haspopup="dialog"><img src="/volt-zero.webp" width="1280" height="800" loading="lazy" fetchpriority="low" alt="VOLT ZERO. Лаймовая банка газировки на чёрном фоне среди пузырьков"><span aria-hidden="true">⤢</span></button>
-      <div class="caption"><h3><a href="https://patr1k66.github.io/volt-zero/" target="_blank" rel="noopener">VOLT ZERO <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3><small>Демо-проект</small></div>
+      <button class="preview" aria-label="Увеличить превью VOLT ZERO" aria-haspopup="dialog"><img src="/volt-zero.webp" width="1280" height="800" srcset="/volt-zero-sm.webp 720w, /volt-zero.webp 1280w" sizes="(max-width:730px) 90vw, min(43vw,650px)" loading="lazy" fetchpriority="low" alt="VOLT ZERO. Лаймовая банка газировки на чёрном фоне среди пузырьков"><span aria-hidden="true">⤢</span></button>
+      <div class="caption"><h3>VOLT ZERO</h3><small>Демо-проект</small></div>
       <p>3D-лендинг газировки. Банку можно поворачивать, а при выборе вкуса меняются этикетка и цвет напитка.</p>
+      <a class="visit" aria-label="Открыть сайт VOLT ZERO в новой вкладке" href="https://patr1k66.github.io/volt-zero/" target="_blank" rel="noopener noreferrer">Открыть сайт <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </article>
     <article>
-      <button class="preview" aria-label="Увеличить превью German ART" aria-haspopup="dialog"><img src="/art.webp" width="1440" height="900" loading="lazy" fetchpriority="low" alt="German ART. Аэрография с тигром на главной странице студии"><span aria-hidden="true">⤢</span></button>
-      <div class="caption"><h3><a href="https://patr1k66.github.io/german-art-studio3/" target="_blank" rel="noopener">German ART <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3><small>Демо-проект</small></div>
+      <button class="preview" aria-label="Увеличить превью German ART" aria-haspopup="dialog"><img src="/art.webp" width="1440" height="900" srcset="/art-sm.webp 720w, /art.webp 1440w" sizes="(max-width:730px) 90vw, min(43vw,650px)" loading="lazy" fetchpriority="low" alt="German ART. Аэрография с тигром на главной странице студии"><span aria-hidden="true">⤢</span></button>
+      <div class="caption"><h3>German ART</h3><small>Демо-проект</small></div>
       <p>Портфолио студии аэрографии. Крупные фото помогают сравнить стили росписи автомобилей и интерьеров.</p>
+      <a class="visit" aria-label="Открыть сайт German ART в новой вкладке" href="https://patr1k66.github.io/german-art-studio3/" target="_blank" rel="noopener noreferrer">Открыть сайт <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </article>
     <article>
-      <button class="preview" aria-label="Увеличить превью Ciao!" aria-haspopup="dialog"><img src="/ciao-trattoria.webp" width="1440" height="900" loading="lazy" fetchpriority="low" alt="Ciao!. Пицца «Пепперони» и кнопка перехода в меню"><span aria-hidden="true">⤢</span></button>
-      <div class="caption"><h3><a href="https://patr1k66.github.io/ciao-trattoria/" target="_blank" rel="noopener">Ciao! <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3><small>Демо-проект</small></div>
+      <button class="preview" aria-label="Увеличить превью Ciao!" aria-haspopup="dialog"><img src="/ciao-trattoria.webp" width="1440" height="900" srcset="/ciao-trattoria-sm.webp 720w, /ciao-trattoria.webp 1440w" sizes="(max-width:730px) 90vw, min(43vw,650px)" loading="lazy" fetchpriority="low" alt="Ciao!. Пицца «Пепперони» и кнопка перехода в меню"><span aria-hidden="true">⤢</span></button>
+      <div class="caption"><h3>Ciao!</h3><small>Демо-проект</small></div>
       <p>Сайт итальянской траттории. Гости выбирают блюда по фотографиям и собирают заказ в корзине.</p>
+      <a class="visit" aria-label="Открыть сайт Ciao! в новой вкладке" href="https://patr1k66.github.io/ciao-trattoria/" target="_blank" rel="noopener noreferrer">Открыть сайт <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </article>
     <article>
-      <button class="preview" aria-label="Увеличить превью APEX Detailing" aria-haspopup="dialog"><img src="/apex.webp" width="1440" height="900" loading="lazy" fetchpriority="low" alt="APEX Detailing. Красный спорткар и меню услуг детейлинг-центра"><span aria-hidden="true">⤢</span></button>
-      <div class="caption"><h3><a href="https://patr1k66.github.io/apex-detailing/" target="_blank" rel="noopener">APEX Detailing <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3><small>Демо-проект</small></div>
+      <button class="preview" aria-label="Увеличить превью APEX Detailing" aria-haspopup="dialog"><img src="/apex.webp" width="1440" height="900" srcset="/apex-sm.webp 720w, /apex.webp 1440w" sizes="(max-width:730px) 90vw, min(43vw,650px)" loading="lazy" fetchpriority="low" alt="APEX Detailing. Красный спорткар и меню услуг детейлинг-центра"><span aria-hidden="true">⤢</span></button>
+      <div class="caption"><h3>APEX Detailing</h3><small>Демо-проект</small></div>
       <p>Сайт детейлинг-центра. Посетитель может изучить услуги и перейти к записи на одной странице.</p>
+      <a class="visit" aria-label="Открыть сайт APEX Detailing в новой вкладке" href="https://patr1k66.github.io/apex-detailing/" target="_blank" rel="noopener noreferrer">Открыть сайт <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </article>
     <article>
-      <button class="preview" aria-label="Увеличить превью KRAFTWERK" aria-haspopup="dialog"><img src="/kraftwerk-demo.webp" width="1440" height="900" loading="lazy" fetchpriority="low" alt="KRAFTWERK. Чёрный автомобиль и кнопка расчёта стоимости"><span aria-hidden="true">⤢</span></button>
-      <div class="caption"><h3><a href="https://patr1k66.github.io/kraftwerk-demo/" target="_blank" rel="noopener">KRAFTWERK <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3><small>Демо-проект</small></div>
+      <button class="preview" aria-label="Увеличить превью KRAFTWERK" aria-haspopup="dialog"><img src="/kraftwerk-demo.webp" width="1440" height="900" srcset="/kraftwerk-demo-sm.webp 720w, /kraftwerk-demo.webp 1440w" sizes="(max-width:730px) 90vw, min(43vw,650px)" loading="lazy" fetchpriority="low" alt="KRAFTWERK. Чёрный автомобиль и кнопка расчёта стоимости"><span aria-hidden="true">⤢</span></button>
+      <div class="caption"><h3>KRAFTWERK</h3><small>Демо-проект</small></div>
       <p>Сайт автосервиса с разделами ремонта и детейлинга. Водитель может заранее оценить стоимость работ.</p>
+      <a class="visit" aria-label="Открыть сайт KRAFTWERK в новой вкладке" href="https://patr1k66.github.io/kraftwerk-demo/" target="_blank" rel="noopener noreferrer">Открыть сайт <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </article>
   </div>
 </section>
-<dialog aria-label="Просмотр проекта"><button aria-label="Закрыть">×</button><img alt=""><a target="_blank" rel="noopener">Открыть сайт ↗</a></dialog>
+<dialog aria-labelledby="project-name">
+  <div class="viewer-head"><strong id="project-name" aria-live="polite"></strong><button aria-label="Закрыть" autofocus>×</button></div>
+  <div class="zoom"><img alt=""></div>
+  <div class="viewer-tools">
+    <button aria-label="Предыдущий проект">←</button>
+    <a href="https://patr1k66.github.io/verra-storefront/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a>
+    <button aria-label="Следующий проект">→</button>
+  </div>
+  <button class="zoom-toggle" aria-pressed="false">Увеличить превью</button>
+</dialog>
 <div class="light">
 <section class="wrap split block" id="services">
-  <h2>Услуги</h2>
+  <div class="pricing">
+    <h2>Услуги и цены</h2>
+    <p>Это стартовые цены. Итоговая стоимость зависит от количества страниц, функций и готовности материалов. Согласуем сумму и сроки до начала работы.</p>
+    <a class="estimate" href="https://t.me/patr1k_ceo" target="_blank" rel="noopener noreferrer">Обсудить задачу в Telegram ↗</a>
+  </div>
   <div class="rows">
-    <article><h3>Разработка с нуля</h3><p>Продумываю, как посетитель пройдёт от знакомства с компанией до заявки. Готовлю макет, собираю страницы и публикую сайт.</p></article>
-    <article><h3>Редизайн</h3><p>Разбираю текущий сайт, сохраняю полезные разделы и обновляю навигацию, тексты и оформление для компьютеров и телефонов.</p></article>
-    <article><h3>Доработка функционала</h3><p>Добавлю то, чего не хватает для заказа. Например, калькулятор стоимости услуг, фильтры в каталоге или форму записи.</p></article>
+    <article><h3>Лендинг <span>от 7 000 ₽</span></h3><p>Соберу на одной странице предложение, примеры работ и ответы на вопросы. Подключу форму заявки или запись через мессенджер.</p></article>
+    <article><h3>Редизайн витрины <span>от 15 000 ₽</span></h3><p>Пересмотрю навигацию и подачу товаров. Обновлю каталог и карточки так, чтобы покупателю было удобно сравнивать варианты с телефона.</p></article>
+    <article><h3>Интернет-магазин <span>от 20 000 ₽</span></h3><p>Разработаю каталог, карточки товаров, корзину и оформление заказа. Заранее обсудим, какие способы оплаты и доставки вам нужны.</p></article>
+    <article><h3>Доработка сайта <span>по оценке</span></h3><p>Добавлю нужную функцию на действующий сайт. Пришлите ссылку и опишите задачу, например расчёт цены или фильтр по товарам.</p></article>
   </div>
 </section>
 <section class="wrap split block" id="process">
@@ -113,7 +137,7 @@
 <section class="wrap split block" id="about">
   <h2>Почему со мной удобно</h2>
   <div class="rows">
-    <article><h3>Общаемся напрямую</h3><p>Я Patr1k, веб-разработчик. Вы обсуждаете задачу и правки со мной на всех этапах проекта.</p></article>
+    <article><h3>Общаемся напрямую</h3><p>За PATRIK Studio стою я, независимый веб-разработчик. Вы обсуждаете со мной и задачу, и дизайн, и правки. Я сам собираю и запускаю сайт.</p></article>
     <article><h3>Начинаю с вопросов клиентов</h3><p>Спрашиваю, о чём вам чаще всего пишут до покупки. Если важно заранее узнать цену, предложу показать тарифы или добавить расчёт на странице услуги.</p></article>
     <article><h3>Показываю сайт до запуска</h3><p>Вы сможете пройти путь клиента со своего телефона, проверить удобство заказа и предложить изменения до публикации.</p></article>
   </div>
@@ -121,7 +145,7 @@
 <section class="wrap block split faq">
  <h2>Вопросы</h2>
  <div>
-  <details><summary>Сколько стоит сайт?</summary><p>Цену и сроки рассчитываю для каждого проекта отдельно. Сначала обсудим страницы, функции и материалы, которые у вас уже есть.</p></details>
+  <details><summary>Как согласуем правки?</summary><p>Сначала вы смотрите прототип и дизайн, затем проверяете работающий сайт по ссылке. Если по ходу работы понадобятся новые функции, отдельно обсудим их стоимость и сроки.</p></details>
   <details><summary>Что прислать для начала?</summary><p>Расскажите, чем вы занимаетесь и что клиент должен сделать на сайте. Если есть логотип, фотографии или готовые тексты, приложите их к сообщению в Telegram.</p></details>
   <details><summary>Можно обновить существующий сайт?</summary><p>Да. Пришлите ссылку и расскажите, что хотите улучшить. Посмотрю, какие части сайта можно сохранить.</p></details>
  </div>
@@ -130,9 +154,9 @@
 </div>
 <div class="bottom">
  <div class="wrap block split">
-  <section id="contacts" style="scroll-margin-top:48px"><h2>Обсудим <br>проект?</h2><p>Расскажите о задаче. Если сайт уже есть, пришлите ссылку. Я уточню детали и оценю сроки и стоимость.</p>
-    <div class="handle"><a class="link" href="https://t.me/patr1k_ceo"><svg aria-hidden="true"><use href="#telegram"/></svg>@patr1k_ceo</a>
-      <button id="copy" class="glass" aria-label="Скопировать ник Telegram"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4Q15 3 13 3H5Q3 3 3 5V13Q3 15 5 15"/></svg></button>
+  <section id="contacts"><h2>Обсудим <br>проект?</h2><p>Расскажите о задаче. Если сайт уже есть, пришлите ссылку. Я уточню детали и оценю сроки и стоимость.</p>
+    <div class="handle"><a class="link primary" target="_blank" rel="noopener noreferrer" href="https://t.me/patr1k_ceo"><svg aria-hidden="true"><use href="#telegram"/></svg>Написать в Telegram</a>
+      <button id="copy" title="Скопировать @patr1k_ceo" aria-label="Скопировать @patr1k_ceo"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4Q15 3 13 3H5Q3 3 3 5V13Q3 15 5 15"/></svg></button>
     </div>
     <div id="toast" role="status" aria-live="polite"></div>
     <a class="link" href="mailto:tim254202@gmail.com">tim254202@gmail.com</a>
@@ -141,12 +165,11 @@
     <h2>Заявка на сайт</h2>
     <form action="https://formsubmit.co/ajax/tim254202@gmail.com" method="post">
 
-      <label>Ваше имя<input name="Имя" required autocomplete="name" maxlength="70" pattern=".*\S.*" placeholder="Александр"></label>
       <label>Telegram или почта<input name="Контакт" autocomplete="off" spellcheck="false" autocapitalize="none" required maxlength="150" pattern="(@[a-zA-Z0-9_]{4,32}|[^\s@]+@[^\s@]+\.[^\s@]+)" title="@username или name@example.com" placeholder="@username или name@example.com"></label>
-      <label>О проекте<textarea name="Проект" required maxlength="3000" rows="3" placeholder="Чем вы занимаетесь и какой сайт вам нужен?"></textarea></label>
-      <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+      <label>Что нужно сделать?<textarea name="Проект" required maxlength="3000" rows="3" placeholder="Например, нужен сайт с каталогом мебели"></textarea></label>
+      <input type="text" name="_honey" aria-label="Оставьте поле пустым" hidden tabindex="-1" autocomplete="off">
       <input type="hidden" name="_blacklist" value="buy backlinks,cheap backlinks,guaranteed google rankings,buy followers,накрутка подписчиков,купить базу номеров,массовая рассылка по базам">
-      <input type="hidden" name="_subject" value="Заявка на сайт с портфолио Patr1k">
+      <input type="hidden" name="_subject" value="Заявка на сайт с портфолио PATRIK Studio">
       <input type="hidden" name="_template" value="table">
       <button class="primary pill">Отправить заявку <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></button>
       <small>FormSubmit передаст мне на почту ваше сообщение и контакты.</small>
@@ -157,6 +180,6 @@
 
 </div>
 </main>
-<footer class="wrap"><a class="brand" href="#home"><img src="/mark.svg" width="32" height="32" alt="">Patr1k</a><a href="#home">Наверх ↑</a></footer>
+<footer class="wrap"><a class="brand" href="#home"><img src="/mark.svg" width="32" height="32" alt=""><span>PATRIK <em>Studio</em></span></a><a href="#home">Наверх ↑</a></footer>
 </body>
 </html>
