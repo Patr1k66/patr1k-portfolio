@@ -45,7 +45,8 @@ h3{font-size:clamp(24px,2vw,32px);letter-spacing:-.04em}
 .gallery{margin-top:42px}
 .preview{display:block;position:relative;overflow:hidden;width:100%;border-radius:6px;cursor:zoom-in}
 .preview img{width:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
-.preview span{position:absolute;right:12px;bottom:12px;background:#101113da;width:36px;line-height:36px;border-radius:4px;font-size:21px}
+.preview span{position:absolute;right:10px;bottom:10px;background:#101113da;width:30px;line-height:30px;border-radius:4px;font-size:18px}
+.preview.volt span{bottom:17%}
 .caption{margin:22px 0 12px}
 .caption svg{width:24px;height:24px;color:var(--accent)}
 .gallery p{max-width:54ch}
@@ -83,7 +84,7 @@ footer{padding:30px 0}
   .primary:hover{color:white;background:#416fff}
   .primary:hover svg,.caption a:hover svg{transform:translate(2px,-2px) rotate(-45deg)}
   .actions a+a:hover svg{transform:translateY(3px) rotate(90deg)}
-  .preview:hover img{transform:scale(1.035)}
+  .preview:hover img{transform:scale(1.02)}
 }
 @media(max-width:1050px){
   .wrap{width:90%}
@@ -194,7 +195,8 @@ input[hidden],.mobile-tg{display:none}
   h1{font-size:min(12.9vw,76px)}
   .hero p{max-width:34em}
   .visit{justify-content:center;width:100%}
-  .enlarged .zoom img{width:max(100%,min(880px,calc(148dvh - 190px)))}
+  .enlarged .zoom{max-height:calc(95dvh - 160px)}
+  .enlarged .zoom img{width:max(100%,880px);max-height:none}
   .viewer-tools a{font-size:14px}
   .zoom{scrollbar-color:#97a0b0 #101113}
   .gallery{gap:52px}

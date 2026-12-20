@@ -4,8 +4,9 @@ const browser=await chromium.launch({channel:'chrome'})
 const url=process.argv[2]||'http://localhost:5182/patr1k-portfolio/'
 const errors=[]
 try{
-for(const width of [390,1440]){
- const page=await browser.newPage({viewport:{width,height:844},isMobile:width===390,hasTouch:width===390})
+const names=['Floré','VERRA','Ciao!','VOLT ZERO','KROM Detailing','German ART']
+for(const width of [390,1440,1280,768,360]){
+ const page=await browser.newPage({viewport:{width,height:844},isMobile:width<=390,hasTouch:width<=390})
  page.setDefaultTimeout(7500)
  page.on('console',message=>{if(message.type()==='error')errors.push(message.text().slice(0,120))})
  page.on('pageerror',e=>errors.push(e.message))
@@ -24,7 +25,9 @@ for(const width of [390,1440]){
  }
  await page.emulateMedia({reducedMotion:'reduce'})
  assert.equal(await page.locator('h1').count(),1)
- assert.equal(await page.locator('.gallery a').count(),10)
+ assert.deepEqual(await page.locator('.gallery h3').allTextContents(),names)
+ assert.deepEqual(await page.locator('.gallery small').allTextContents(),names.map(()=>'Демо-проект'))
+ assert.equal(await page.locator('.gallery').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=730?1:2)
  assert.equal(await page.locator('#services article').count(),5)
  assert.equal(await page.locator('details').count(),7)
  assert(await page.isHidden('[name="_honey"]'))
@@ -39,6 +42,8 @@ for(const width of [390,1440]){
   assert(await page.isVisible('.mobile-tg'))
  }
  for(const preview of await page.locator('.preview').all()){
+  await preview.scrollIntoViewIfNeeded()
+  await preview.locator('img').evaluate(img=>img.decode())
   await preview.click()
   await page.waitForFunction(()=>document.querySelector('dialog[open] img')?.naturalWidth>0)
   assert.equal(await page.getAttribute('dialog a','href'),await preview.locator('..').locator('a').getAttribute('href'))
@@ -47,10 +52,15 @@ for(const width of [390,1440]){
  }
  await page.click('.preview')
  await page.click('[aria-label="Предыдущий проект"]')
- assert.equal(await page.textContent('#project-name'),'KRAFTWERK')
+ assert.equal(await page.textContent('#project-name'),names.at(-1))
  await page.click('[aria-label="Следующий проект"]')
- assert.equal(await page.textContent('#project-name'),'VERRA')
- if(width===390){
+ for(const name of names){
+  assert.equal(await page.textContent('#project-name'),name)
+  await page.locator('dialog img').evaluate(img=>img.decode())
+  await page.keyboard.press('ArrowRight')
+ }
+ assert.equal(await page.textContent('#project-name'),names[0])
+ if(width<=390){
   await page.tap('.zoom-toggle')
   assert(await page.locator('.zoom').evaluate(e=>e.scrollWidth>e.clientWidth))
   await page.tap('.zoom-toggle')

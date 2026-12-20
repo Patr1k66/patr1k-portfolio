@@ -32,7 +32,7 @@ function showProject(index) {
   $('dialog img').src = image.src
   $('dialog img').alt = image.alt
   $('dialog a').href = article.querySelector('a').href
-  $('.zoom').scrollLeft = 0
+  $('.zoom').scrollTo(0, 0)
 }
 previews.forEach((preview,index) => {
   preview.onclick = () => {
