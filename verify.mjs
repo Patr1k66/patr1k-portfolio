@@ -4,9 +4,9 @@ const browser=await chromium.launch({channel:'chrome'})
 const url=process.argv[2]||'http://localhost:5182/patr1k-portfolio/'
 const errors=[]
 try{
-const names=['Floré','VERRA','Ciao!','VOLT ZERO','KROM Detailing','German ART']
-for(const width of [390,1440,1280,768,360]){
- const page=await browser.newPage({viewport:{width,height:844},isMobile:width<=390,hasTouch:width<=390})
+const names=['AUREL Residence','NEXORA','Floré','VERRA','Ciao!','VOLT ZERO']
+for(const [width,height] of [[390,844],[1440,900],[1280,800],[768,1024],[360,800],[1920,1080]]){
+ const page=await browser.newPage({viewport:{width,height},isMobile:width<=390,hasTouch:width<=390})
  page.setDefaultTimeout(7500)
  page.on('console',message=>{if(message.type()==='error')errors.push(message.text().slice(0,120))})
  page.on('pageerror',e=>errors.push(e.message))
@@ -24,14 +24,21 @@ for(const width of [390,1440,1280,768,360]){
   await page.waitForFunction(()=>document.querySelector('.object').style.translate)
  }
  await page.emulateMedia({reducedMotion:'reduce'})
+ if([390,1440].includes(width) && process.env.SHOTS){
+  await page.screenshot({path:'../hero'+width+'.png'})
+  await page.locator('.gallery img').evaluateAll(es=>Promise.all(es.map(e=>{e.loading='eager';return e.decode()})))
+  await page.locator('#projects').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(850)
+  await page.locator('#projects').screenshot({path:'../projects'+width+'.png'})
+ }
  assert.equal(await page.locator('h1').count(),1)
  assert.deepEqual(await page.locator('.gallery h3').allTextContents(),names)
  assert.deepEqual(await page.locator('.gallery small').allTextContents(),names.map(()=>'Демо-проект'))
  assert.equal(await page.locator('.gallery').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=730?1:2)
- assert.equal(await page.locator('#services article').count(),5)
+ assert.equal(await page.locator('#services article').count(),6)
  assert.equal(await page.locator('details').count(),7)
  assert(await page.isHidden('[name="_honey"]'))
- assert(await page.evaluate(()=>Array.from(document.links).every(a=>!a.hash||document.getElementById(a.hash.slice(1)))))
+ assert(await page.evaluate(()=>Array.from(document.links).every(a=>a.origin!==location.origin||!a.hash||document.getElementById(a.hash.slice(1)))))
  if(width===390){
   await page.tap('.menu')
   await page.keyboard.press('Escape')
@@ -56,8 +63,31 @@ for(const width of [390,1440,1280,768,360]){
  await page.click('[aria-label="Следующий проект"]')
  for(const name of names){
   assert.equal(await page.textContent('#project-name'),name)
-  await page.locator('dialog img').evaluate(img=>img.decode())
-  await page.keyboard.press('ArrowRight')
+  await page.locator('.zoom img').evaluate(img=>img.decode())
+  if(process.env.SHOTS && name==='NEXORA')await page.screenshot({path:'../dialog'+width+'.png'})
+  const count=names.indexOf(name)===0?5:name==='NEXORA'?7:0
+  assert.equal(await page.locator('.thumbs button').count(),count)
+  assert.equal(await page.isVisible('#crm'),name==='NEXORA')
+  if(count){
+   await page.click('.steps button:last-child')
+   await page.locator('.thumbs button').first().click()
+   if(width<=390){
+    const client=await page.context().newCDPSession(page)
+    const box=await page.locator('.zoom').boundingBox()
+    for(const [type,x] of [['touchStart',260],['touchMove',90],['touchEnd',0]]){
+     await client.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y:box.y+65}]:[]})
+    }
+    await page.waitForSelector('.thumbs button:nth-child(2)[aria-current=true]')
+    await page.click('.steps button:first-child')
+    await client.detach()
+   }
+  }
+  for(let i=0;i<count;i++){
+   await page.keyboard.press('ArrowRight')
+   await page.locator('.zoom img').evaluate(img=>img.decode())
+   assert.equal(await page.locator('.thumbs [aria-current=true]').evaluate(e=>Array.from(e.parentNode.children).indexOf(e)),(i+1)%count)
+  }
+  await page.keyboard.press('Shift+ArrowRight')
  }
  assert.equal(await page.textContent('#project-name'),names[0])
  if(width<=390){

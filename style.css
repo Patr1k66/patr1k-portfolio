@@ -224,3 +224,29 @@ input[hidden],.mobile-tg{display:none}
   :root{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+dialog [hidden]{display:none}
+.viewer-tools button{width:auto;font-size:15px}
+.viewer-tools{border-top:1px solid #34383e;padding-inline:18px}
+.steps,.thumbs{display:flex;align-items:center;justify-content:center}
+.steps{font-size:14px;gap:12px}
+.steps button{width:44px;height:44px;justify-content:center;font-size:23px}
+.thumbs{gap:6px;padding:0 8px 10px}
+.thumbs button{width:min(12%,76px);height:46px;justify-content:center;opacity:.65}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+.thumbs [aria-current=true]{opacity:1;outline:2px solid #719aff}
+.thumbs button:focus-visible{outline:2px solid white;outline-offset:2px}
+dialog{--controls:116px}
+dialog:has(.screens:not([hidden])){--controls:216px}
+dialog:not(.enlarged) .zoom img{height:min(59vw, max(180px,95dvh - var(--controls)));max-height:none}
+dialog:not(.enlarged) .zoom{touch-action:pan-y pinch-zoom}
+@media(max-width:730px){
+  .viewer-tools{display:grid;grid-template-columns:1fr 1fr;padding:0 6px}
+  .viewer-tools div{grid-column:1/-1;grid-row:1;font-size:0}
+  .viewer-tools a{padding:10px 6px}
+  .viewer-tools button{font-size:14px}
+  .steps{gap:0;font-size:13px}
+  .thumbs{gap:4px}
+  dialog:not(.enlarged) .zoom img{height:auto;max-height:max(210px,95dvh - 310px)}
+  .enlarged .zoom{max-height:max(210px,95dvh - 310px)}
+}
+.hero p span{white-space:nowrap}

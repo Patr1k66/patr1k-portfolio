@@ -19,20 +19,64 @@ document.addEventListener('focusin', event => {
 
 const dialog = $('dialog')
 const previews = [...document.querySelectorAll('.preview')]
-const [close, previous, next, zoom] = dialog.querySelectorAll('button')
-let current = 0
-function showProject(index) {
+const close = $('.viewer-head button')
+const [previous, next] = dialog.querySelectorAll('.viewer-tools button')
+const zoom = $('.zoom-toggle')
+const screens = $('.screens')
+const thumbs = $('.thumbs')
+const galleries = {
+  aurel: [['aurel','Главная'],['homes','Интерактивный фасад'],['catalog','Каталог квартир'],['flat','Планировка квартиры'],['mob1','Мобильная версия']],
+  nexora: [['nexora','Главная'],['7','Обзор CRM'],['deals','Воронка продаж'],['clients','Клиенты'],['analytics','Аналитика'],['overview','Тёмная тема'],['mob2','Мобильная версия']]
+}
+let current = 0, slide = 0, shots = []
+function showSlide(index) {
   dialog.classList.remove('enlarged')
   zoom.setAttribute('aria-pressed','false')
   zoom.textContent = 'Увеличить превью'
+  slide = (index + shots.length) % shots.length
+  const [id,label] = shots[slide]
+  const image = $('.zoom img')
+  image.alt = $('#project-name').textContent + ' — ' + label
+  image.src = import.meta.env.BASE_URL + id + '.webp'
+  $('.steps span').textContent = label + ' · ' + (slide+1) + ' / ' + shots.length
+  Array.from(thumbs.children).forEach((button,i) => button.setAttribute('aria-current',String(i===slide)))
+  $('.zoom').scrollTo(0,0)
+}
+function showProject(index) {
+  if (screens.contains(document.activeElement) || document.activeElement === $("#crm")) next.focus()
   current = (index + previews.length) % previews.length
   const article = previews[current].closest('article')
   const image = article.querySelector('img')
+  const key = article.dataset.gallery
   $('#project-name').textContent = article.querySelector('h3').textContent
-  $('dialog img').src = image.src
-  $('dialog img').alt = image.alt
-  $('dialog a').href = article.querySelector('a').href
-  $('.zoom').scrollTo(0, 0)
+  $('.viewer-tools a').href = article.querySelector('a').href
+  $('#crm').hidden = key !== 'nexora'
+  shots = galleries[key] || [[image.src.split('/').pop().replace('.webp',''), image.alt]]
+  screens.hidden = shots.length === 1
+  thumbs.replaceChildren()
+  if (!screens.hidden) shots.forEach(([id,label],i) => {
+    const button = document.createElement('button')
+    const thumb = new Image()
+    thumb.src = import.meta.env.BASE_URL + id + '-thumb.webp'
+    thumb.alt = label
+    button.append(thumb)
+    button.onclick = () => showSlide(i)
+    thumbs.append(button)
+  })
+  showSlide(0)
+}
+$('.steps button').onclick = () => showSlide(slide-1)
+$('.steps button:last-child').onclick = () => showSlide(slide+1)
+let start
+$('.zoom').ontouchstart = e => {
+  start = e.touches.length === 1 && !dialog.classList.contains('enlarged') ? e.touches[0] : null
+}
+$('.zoom').ontouchend = e => {
+  if (!start || shots.length < 2) return
+  const end = e.changedTouches[0]
+  const dx = end.clientX - start.clientX
+  if (Math.abs(dx) > Math.max(45,Math.abs(end.clientY-start.clientY))) showSlide(slide + Math.sign(-dx))
+  start = null
 }
 previews.forEach((preview,index) => {
   preview.onclick = () => {
@@ -49,8 +93,11 @@ close.onclick = () => dialog.close()
 previous.onclick = () => showProject(current - 1)
 next.onclick = () => showProject(current + 1)
 dialog.onkeydown = event => {
-  if (event.key === 'ArrowLeft') previous.click()
-  if (event.key === 'ArrowRight') next.click()
+  if (!['ArrowLeft','ArrowRight'].includes(event.key)) return
+  event.preventDefault()
+  const delta = event.key === 'ArrowLeft' ? -1 : 1
+  if (event.shiftKey || screens.hidden) showProject(current + delta)
+  else showSlide(slide + delta)
 }
 dialog.onclick = event => {
   if (event.target === dialog) dialog.close()
