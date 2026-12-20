@@ -34,8 +34,8 @@ p,small{color:var(--muted)}
 .primary{padding:17px 25px;gap:22px;border-radius:6px;background:#305fed;color:white;font-weight:650}
 .primary svg,.caption svg{transform:rotate(-45deg)}
 .actions a+a svg{transform:rotate(90deg)}
-.object{position:absolute;right:-4.6%;width:57%;top:50%;transform:translateY(-50%);pointer-events:none;animation:enter .8s cubic-bezier(.2,.8,.2,1)}
-@keyframes enter{from{transform:translateY(-46%) rotate(5deg)}}
+.object{position:absolute;right:-3%;width:53%;top:50%;transform:translateY(-50%);pointer-events:none;aspect-ratio:1;height:auto}
+
 .block,footer{border-top:1px solid var(--line)}
 .block{padding:clamp(64px,7vw,112px) 0}
 #projects{padding-top:clamp(45px,4.4vw,70px)}
@@ -145,7 +145,7 @@ footer{padding:30px 0}
 nav{gap:clamp(16px,2.4vw,36px)}
 h1{font-size:min(6.6vw,102px);line-height:1.04}
 .hero p{max-width:28em}
-.object{transition:translate .55s ease-out,rotate .65s ease-out}
+
 .appeared{animation:appear .5s cubic-bezier(.22,.65,.25,1)}
 @keyframes appear{from{opacity:.35;transform:translateY(12px)}}
 .gallery article{display:flex;flex-direction:column;align-items:flex-start}
@@ -250,3 +250,6 @@ dialog:not(.enlarged) .zoom{touch-action:pan-y pinch-zoom}
   .enlarged .zoom{max-height:max(210px,95dvh - 310px)}
 }
 .hero p span{white-space:nowrap}
+.motion-toggle{position:absolute;right:0;bottom:18px;min-width:40px;min-height:40px;justify-content:center;padding:0 12px;border-radius:22px;border:1px solid var(--line);color:#c4cad5;background:#101113e6;font-size:13px;font-weight:600}
+.motion-toggle:hover{color:white;border-color:var(--accent)}
+@media(max-width:730px){.motion-toggle{bottom:4px}.hero:has(.motion-toggle){padding-bottom:20px}}

@@ -104,21 +104,16 @@ dialog.onclick = event => {
 }
 
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
-const object = $('.object')
-const hero = $('.hero')
-hero.addEventListener('pointermove', event => {
-  if (!motion.matches || event.pointerType !== 'mouse') return
-  const box = hero.getBoundingClientRect()
-  const x = (event.clientX - box.left) / box.width - .5
-  const y = (event.clientY - box.top) / box.height - .5
-  object.style.translate = (x * 18) + 'px ' + (y * 14) + 'px'
-  object.style.rotate = (x * 3) + 'deg'
-})
-function resetObject() {
-  object.style.translate = object.style.rotate = ''
+const canvas = $('.object')
+function fallback() {
+  // Keep the original artwork only when WebGL or the module is unavailable.
+  const image = new Image()
+  image.className = 'object'
+  image.alt = ''
+  image.src = import.meta.env.BASE_URL + 'structure-sm.webp'
+  canvas.replaceWith(image)
 }
-hero.addEventListener('pointerleave', resetObject)
-motion.addEventListener('change', resetObject)
+import('./spiral.js').then(({ mount }) => mount(canvas, motion)).catch(fallback)
 if (motion.matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
